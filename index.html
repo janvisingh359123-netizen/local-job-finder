@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Job Finder</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <span class="logo-icon">🔧</span>
+                <h1 data-i18n="siteTitle">Local Job Finder</h1>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link" data-i18n="home">Home</a>
+                <a href="#workers" class="nav-link" data-i18n="findWorkers">Find Workers</a>
+                <a href="#post-job" class="nav-link" data-i18n="postJob">Post a Job</a>
+            </nav>
+            <div class="language-selector">
+                <select id="languageSelect">
+                    <option value="en">🇺🇸 English</option>
+                    <option value="es">🇪🇸 Español</option>
+                    <option value="hi">🇮🇳 हिंदी</option>
+                    <option value="ar">🇸🇦 العربية</option>
+                    <option value="zh">🇨🇳 中文</option>
+                    <option value="pt">🇧🇷 Português</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2 data-i18n="heroTitle">Find Trusted Local Workers Near You</h2>
+                <p data-i18n="heroSubtitle">Plumbers, Electricians, Carpenters & More</p>
+                <a href="#workers" class="btn btn-primary" data-i18n="searchButton">Search Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" id="totalWorkers">0</span>
+                    <span class="stat-label" data-i18n="statsWorkers">Skilled Workers</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="totalJobs">0</span>
+                    <span class="stat-label" data-i18n="statsJobs">Jobs Posted</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="pendingJobs">0</span>
+                    <span class="stat-label" data-i18n="statsPending">Pending Jobs</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workers Section -->
+    <section id="workers" class="workers-section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="findWorkers">Find Workers</h2>
+            
+            <!-- Filters -->
+            <div class="filters">
+                <h3 data-i18n="filterTitle">Filter Workers</h3>
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label data-i18n="profession">Profession</label>
+                        <select id="professionFilter">
+                            <option value="" data-i18n="allProfessions">All Professions</option>
+                            <option value="plumber" data-i18n="plumber">Plumber</option>
+                            <option value="electrician" data-i18n="electrician">Electrician</option>
+                            <option value="carpenter" data-i18n="carpenter">Carpenter</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label data-i18n="location">Location</label>
+                        <select id="locationFilter">
+                            <option value="" data-i18n="allLocations">All Locations</option>
+                            <option value="Downtown">Downtown</option>
+                            <option value="Westside">Westside</option>
+                            <option value="Eastside">Eastside</option>
+                            <option value="Northside">Northside</option>
+                            <option value="Southside">Southside</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label data-i18n="language">Language</label>
+                        <select id="languageFilter">
+                            <option value="" data-i18n="allLanguages">All Languages</option>
+                            <option value="en">English</option>
+                            <option value="es">Español</option>
+                            <option value="hi">हिंदी</option>
+                            <option value="ar">العربية</option>
+                            <option value="zh">中文</option>
+                            <option value="pt">Português</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-secondary" onclick="applyFilters()" data-i18n="searchButton">Search</button>
+                </div>
+            </div>
+
+            <!-- Workers Grid -->
+            <div class="workers-grid" id="workersGrid">
+                <!-- Workers will be loaded here -->
+            </div>
+            
+            <p class="no-workers" id="noWorkers" style="display: none;" data-i18n="noWorkers">
+                No workers found matching your criteria
+            </p>
+        </div>
+    </section>
+
+    <!-- Post Job Section -->
+    <section id="post-job" class="post-job-section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="postJobTitle">Post a New Job</h2>
+            
+            <form class="job-form" id="jobForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label data-i18n="customerName">Your Name</label>
+                        <input type="text" id="customerName" required placeholder data-i18n-placeholder="namePlaceholder">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="customerPhone">Phone Number</label>
+                        <input type="tel" id="customerPhone" required placeholder data-i18n-placeholder="phonePlaceholder">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="serviceType">Service Type</label>
+                        <select id="serviceType" required>
+                            <option value="" data-i18n="selectProfession">Select service type</option>
+                            <option value="plumber" data-i18n="plumber">Plumber</option>
+                            <option value="electrician" data-i18n="electrician">Electrician</option>
+                            <option value="carpenter" data-i18n="carpenter">Carpenter</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="jobLocation">Location</label>
+                        <input type="text" id="jobLocation" required placeholder data-i18n-placeholder="locationPlaceholder">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="budget">Budget ($)</label>
+                        <input type="number" id="budget" placeholder data-i18n-placeholder="budgetPlaceholder">
+                    </div>
+                    <div class="form-group full-width">
+                        <label data-i18n="description">Job Description</label>
+                        <textarea id="description" rows="4" placeholder data-i18n-placeholder="descPlaceholder"></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" data-i18n="submitJob">Submit Job</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p data-i18n="footerText">© 2024 Local Job Finder. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
